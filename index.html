@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JESSE GAMING - PRO PLAYER TEST</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff2a44;
+            --primary-blue: #00e5ff;
+            --text-question: #a0aec0;
+            --text-answer: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --neon-red: 0 0 15px rgba(255, 42, 68, 0.6);
+            --neon-blue: 0 0 15px rgba(0, 229, 255, 0.6);
+        }
+
+        body { 
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif; 
+            background: linear-gradient(-45deg, #0f172a, #2a0a18, #0a192f, #1a0b1c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-answer); 
+            margin: 0; 
+            padding: 20px 10px; 
+            display: flex; 
+            justify-content: center; 
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .container { width: 100%; max-width: 650px; }
+
+        .main-title { 
+            text-align: center; font-size: 34px; font-weight: 800; color: #fff; 
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; 
+            text-shadow: var(--neon-red); 
+            animation: slideDown 0.8s ease-out;
+        }
+        .main-title span { color: var(--primary-red); }
+
+        .section-card { 
+            background: rgba(15, 20, 30, 0.75); 
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 30px 25px; border-radius: 20px; margin-bottom: 25px; 
+            border: 1px solid var(--border-color); box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            animation: fadeUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .red-theme { border-top: 4px solid var(--primary-red); }
+        .blue-theme { border-top: 4px solid var(--primary-blue); display: none; }
+
+        h2 { margin-top: 0; font-size: 24px; margin-bottom: 25px; }
+        .red-theme h2 { color: var(--primary-red); text-shadow: var(--neon-red); }
+        .blue-theme h2 { color: var(--primary-blue); text-shadow: var(--neon-blue); }
+
+        .form-group { margin-bottom: 22px; position: relative; }
+        .flex-group { display: flex; gap: 15px; }
+        .flex-group > div { flex: 1; }
+
+        label { display: block; margin-bottom: 8px; font-size: 15px; color: var(--text-question); font-weight: 600; }
+        
+        input, select { 
+            width: 100%; padding: 14px 16px; border-radius: 12px; 
+            border: 2px solid rgba(255,255,255,0.05); background: rgba(0, 0, 0, 0.4); 
+            color: var(--text-answer); font-size: 16px; font-weight: 600; 
+            box-sizing: border-box; outline: none; transition: all 0.3s ease; 
+        }
+        input::placeholder { color: #5a6a80; font-weight: 400; }
+        
+        .red-theme input:focus, .red-theme select:focus { border-color: var(--primary-red); box-shadow: var(--neon-red); background: rgba(0,0,0,0.7); transform: scale(1.02); }
+        .blue-theme input:focus, .blue-theme select:focus { border-color: var(--primary-blue); box-shadow: var(--neon-blue); background: rgba(0,0,0,0.7); transform: scale(1.02); }
+
+        .error-text { color: #ff2a44; font-size: 13px; font-weight: bold; margin-top: 5px; text-shadow: var(--neon-red); display: none; }
+        .shake-animation { animation: shakeError 0.4s ease-in-out; border-color: #ff2a44 !important; box-shadow: 0 0 15px rgba(255, 42, 68, 0.8) !important; }
+        @keyframes shakeError { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+
+        .btn { width: 100%; padding: 16px; font-size: 17px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; text-transform: uppercase; margin-top: 10px; letter-spacing: 1px; }
+        .btn-red { background: linear-gradient(45deg, #ff2a44, #d1001a); color: white; box-shadow: var(--neon-red); }
+        .btn-red:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px rgba(255, 42, 68, 0.6); }
+        .btn-blue { background: linear-gradient(45deg, #00e5ff, #0088cc); color: #fff; box-shadow: var(--neon-blue); }
+        .btn-blue:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px rgba(0, 229, 255, 0.6); }
+        .btn-skip { background: transparent; border: 2px solid #4a5568; color: #a0aec0; }
+        .btn-skip:hover { border-color: white; color: white; }
+
+        #resultScreen, #loadingScreen { display: none; }
+        #loadingScreen { text-align: center; padding: 60px 20px; }
+        .spinner { width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top: 5px solid var(--primary-red); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 30px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .loading-text { font-size: 22px; font-weight: bold; color: var(--primary-red); margin-bottom: 10px; text-shadow: var(--neon-red); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+        .score-container { display: flex; justify-content: space-around; margin-bottom: 30px; flex-wrap: wrap; gap: 20px; }
+        .score-box { text-align: center; background: rgba(0,0,0,0.5); padding: 25px; border-radius: 18px; border: 1px solid var(--border-color); width: 40%; min-width: 140px; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); animation: scaleUp 0.5s ease-out forwards; opacity: 0; transform: scale(0.8); }
+        .pro-box { border-bottom: 5px solid var(--primary-red); animation-delay: 0.2s; }
+        .honor-box { border-bottom: 5px solid var(--primary-blue); animation-delay: 0.4s; }
+        @keyframes scaleUp { to { opacity: 1; transform: scale(1); } }
+        
+        .score-circle { font-size: 42px; font-weight: 800; margin-bottom: 5px; }
+        .pro-score { color: var(--primary-red); text-shadow: var(--neon-red); }
+        .honor-score { color: var(--primary-blue); text-shadow: var(--neon-blue); }
+        
+        /* Breakdown Chart Styles */
+        .breakdown-chart { background: rgba(0, 0, 0, 0.6); padding: 20px; border-radius: 15px; margin-bottom: 25px; border: 1px dashed var(--primary-red); animation: fadeUp 0.8s ease-out; }
+        .breakdown-title { text-align: center; color: var(--primary-red); font-weight: bold; margin-bottom: 15px; font-size: 18px; text-shadow: var(--neon-red); }
+        .b-row { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 15px; font-weight: 600; }
+        .b-row:last-child { border-bottom: none; }
+        .b-val { color: var(--primary-blue); font-weight: 800; }
+        .b-total { display: flex; justify-content: space-between; padding: 12px 10px; margin-top: 10px; background: rgba(255, 42, 68, 0.15); border-radius: 8px; color: #fff; font-weight: 800; font-size: 18px; border-left: 4px solid var(--primary-red); }
+        
+        .analysis-text { font-size: 15px; line-height: 1.8; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary-red); margin-bottom: 15px; color: #d1d5db; animation: fadeUp 0.8s ease-out; }
+        .analysis-text strong { color: #fff; }
+        .analysis-text ul { padding-left: 20px; margin-top: 10px; margin-bottom: 15px; color: #ff8c99; }
+        .analysis-text li { margin-bottom: 5px; }
+        
+        .video-link { color: var(--primary-blue); text-decoration: none; font-weight: bold; word-break: break-all; }
+        .video-link:hover { text-decoration: underline; text-shadow: var(--neon-blue); }
+
+        .footer-section { text-align: center; margin-top: 40px; padding-top: 25px; border-top: 1px solid var(--border-color); animation: fadeUp 1s ease-out; }
+        .feedback-text { font-size: 16px; color: var(--primary-blue); margin-bottom: 20px; font-weight: bold; text-shadow: var(--neon-blue); }
+        .bmc-btn { display: inline-block; background: #FFDD00; color: #000; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 16px; box-shadow: 0 5px 20px rgba(255, 221, 0, 0.4); transition: 0.3s; margin-top: 10px; }
+        .bmc-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255, 221, 0, 0.6); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="main-title">JESSE <span>GAMING</span><br><span style="font-size: 18px; color: #fff; text-shadow: none;">PRO PLAYER TEST</span></div>
+    
+    <div id="mainForm" class="section-card red-theme">
+        <h2>⚔️ Pro Status Analyzer</h2>
+        
+        <div class="form-group">
+            <label>👤 ඔයාගේ Game Name එක මොකක්ද?</label>
+            <input type="text" id="ign" placeholder="Game Name (අකුරු 4ක් වත් ඕනේ)" oninput="clearError('err-ign')">
+            <div id="err-ign" class="error-text"></div>
+        </div>
+        
+        <div class="form-group">
+            <label>⭐ Account Level එක කීයද?</label>
+            <input type="number" id="level" placeholder="Level එක" oninput="checkRealtimeLimits()">
+            <div id="err-level" class="error-text"></div>
+        </div>
+
+        <div class="form-group">
+            <label>🏆 දැනට ඉන්න Rank එක?</label>
+            <select id="rank">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="Bronze">Bronze 🟤</option>
+                <option value="Silver">Silver ⚪</option>
+                <option value="Gold">Gold 🟡</option>
+                <option value="Platinum">Platinum 🔵</option>
+                <option value="Diamond">Diamond 🟣</option>
+                <option value="Heroic">Heroic 🔴</option>
+                <option value="Master">Master 🏵️</option>
+                <option value="Grandmaster">Grandmaster 👑</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>💀 K/D Ratio එක?</label>
+            <input type="number" step="0.1" id="kd" placeholder="K/D එක" oninput="checkRealtimeLimits()">
+            <div id="err-kd" class="error-text"></div>
+        </div>
+
+        <div class="form-group">
+            <label>🎯 Headshot Rate එක (%)?</label>
+            <input type="number" id="hs" placeholder="Headshot %" oninput="checkRealtimeLimits()">
+            <div id="err-hs" class="error-text"></div>
+        </div>
+
+        <div class="form-group">
+            <label>⏳ ගේම් එක ගහන කාලය ටයිප් කරන්න</label>
+            <div class="flex-group">
+                <div>
+                    <input type="number" id="playYears" placeholder="අවුරුදු ගාන" oninput="checkTimeLimits()">
+                    <div id="err-years" class="error-text"></div>
+                </div>
+                <div>
+                    <input type="number" id="playMonths" placeholder="මාස ගාන" oninput="checkTimeLimits()">
+                    <div id="err-months" class="error-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>⏱️ දවසට පැය කීයක් ගහනවද?</label>
+            <input type="number" id="playHours" placeholder="පැය ගාන" oninput="checkRealtimeLimits()">
+            <div id="err-hours" class="error-text"></div>
+        </div>
+
+        <div class="form-group">
+            <label>🔫 වැඩියෙන්ම පාවිච්චි කරන Gun Type එක?</label>
+            <select id="gunType">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="Shotgun">Shotgun (Double barrel, 6-Shot)</option>
+                <option value="SMG">SMG (UMP, MP40, MP5)</option>
+                <option value="Rifle">Assault Rifle (AK, XM8, M4A1)</option>
+                <option value="Marksman">Marksman Rifle (Woodpecker, AC80)</option>
+                <option value="Sniper">Sniper (AWM, M82B)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🎮 ඔයාගේ Play Mode එක?</label>
+            <select id="playMode">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="Full Rush">Full Rush ගහනවා 🚀</option>
+                <option value="Rush Support">රෂ් කරන ගමන් සපෝට් දෙනවා ⚔️</option>
+                <option value="Long Support">දුර ඉඳන් සපෝට් දෙනවා 🎯</option>
+                <option value="Healer">හීල් එක දෙනවා 💉</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🔥 ඔයා පරද්දපු ප්‍රසිද්ධ ප්ලේයර්ස්ලා ඉන්නවද? (අනිවාර්ය නැත)</label>
+            <input type="text" id="defeated" placeholder="නමක් නැත්නම් හිස්ව තියන්න">
+        </div>
+
+        <button class="btn btn-red" onclick="validateProStats()">ඊළඟ පියවරට යන්න</button>
+    </div>
+
+    <div id="honorForm" class="section-card blue-theme">
+        <h2>🛡️ Honor & Knowledge Test</h2>
+        
+        <div class="form-group">
+            <label>1. Gun එකක් නැති Enemy කෙනෙක් ඔයාට Gun එකක් තියෙන වෙලාවක හම්බුනොත්?</label>
+            <select id="q1">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="kill">කෙලින්ම kill කරනවා</option>
+                <option value="ignore">මඟෑරලා යනවා</option>
+                <option value="give">මං ගාව තියෙන එක දෙනවා (මාව kill කරත් කමක් නෑ)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>2. ගේම් එකේ හොඳ Kill එකක් දැම්මට පස්සෙ Emote දානවද?</label>
+            <select id="q2">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="yes">ඔව්, අනිවාර්යයෙන් දානවා</option>
+                <option value="no">නැහැ, දාන්නේ නැහැ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>3. ඔයා ගාව හොඳ Emote තියෙද්දි, හොඳ Emote නැති Bot ප්ලේයර් කෙනෙක් ලොබියට ආවොත් එයාට පේන්න Emote දානවද?</label>
+            <select id="q3">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="yes">ඔව්</option>
+                <option value="no">නැහැ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>4. යාලුවො එක්ක Custom Match එකක් ප්ලේ කරලා ඔයා පැරදුනොත් මොකද කරන්නේ?</label>
+            <select id="q4">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="blame">එයාලා ප්ලේ කරද්දි කරපු වැරදි කියනවා</option>
+                <option value="accept">"Well Played" කියලා දාලා පරාජය පිළිගන්නවා</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>5. ඔයාට ගේම් එකෙන් Hack / Panel ප්ලේයර් කෙනෙක් හම්බෙනවා. ඔයා මොකද කරන්නේ?</label>
+            <select id="q5">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="play">එයා එක්ක ප්ලේ කරලා වේගෙන් Rank අප් කරගන්නවා</option>
+                <option value="kick">එයාව ටීම් එකෙන් අයින් කරනවා</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>6. Free Fire හදලා තියෙන්නේ මොන Game Engine එකෙන්ද?</label>
+            <select id="q6">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="wrong1">Unreal Engine</option>
+                <option value="correct">Unity Engine</option>
+                <option value="wrong2">Source Engine</option>
+                <option value="idk">දන්නේ නැහැ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>7. Free Fire Code කරලා තියෙන්නේ මොන Programming Language එකෙන්ද?</label>
+            <select id="q7">
+                <option value="" disabled selected>-- තෝරන්න --</option>
+                <option value="wrong1">Python</option>
+                <option value="wrong2">HTML</option>
+                <option value="correct">C++ / C#</option>
+                <option value="wrong3">Java</option>
+                <option value="idk">දන්නේ නැහැ</option>
+            </select>
+        </div>
+
+        <button class="btn btn-blue" onclick="startLoading(true)">මගේ ප්‍රතිඵල බලන්න</button>
+        <button class="btn btn-skip" onclick="startLoading(false)">මේක Skip කරලා Result බලන්න</button>
+    </div>
+
+    <div id="loadingScreen">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadMain">දත්ත පද්ධතියට සම්බන්ධ වෙමින්...</div>
+    </div>
+
+    <div id="resultScreen" class="section-card">
+        <h2 style="text-align: center; color: #fff; margin-bottom: 30px; animation: slideDown 0.5s ease;">ඔබේ ප්‍රතිඵල සූදානම් ✅</h2>
+        
+        <div class="score-container">
+            <div class="score-box pro-box">
+                <div class="score-circle pro-score" id="resProScore">--</div>
+                <div class="score-label">PRO LEVEL SCORE</div>
+            </div>
+            <div class="score-box honor-box">
+                <div class="score-circle honor-score" id="resHonorScore">--</div>
+                <div class="score-label">HONOR SCORE</div>
+            </div>
+        </div>
+
+        <div id="breakdownChartContainer"></div>
+        <div id="reviewContent"></div>
+
+        <button class="btn btn-red" onclick="location.reload()" style="margin-top: 20px;">නැවත පරීක්ෂා කරන්න</button>
+
+        <div class="footer-section">
+            <div class="feedback-text">මේක සුපිරිද කියල වීඩියො එකට කොම්මෙන්ට් එකක් දාන්න! ⬇️</div>
+            <a href="https://buymeacoffee.com/jessegaming" target="_blank" class="bmc-btn">☕ Support Me on Buy Me a Coffee</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let userData = {};
+    let honorScore = 0;
+    let proPoints = {}; // To store breakdown
+
+    function triggerError(id, errId, msg) {
+        let el = document.getElementById(id);
+        let errEl = document.getElementById(errId);
+        errEl.innerText = msg;
+        errEl.style.display = "block";
+        el.classList.add("shake-animation");
+        setTimeout(() => el.classList.remove("shake-animation"), 400);
+        return false;
+    }
+
+    function clearError(errId) {
+        document.getElementById(errId).style.display = "none";
+    }
+
+    function checkRealtimeLimits() {
+        let level = parseFloat(document.getElementById('level').value);
+        let kd = parseFloat(document.getElementById('kd').value);
+        let hs = parseFloat(document.getElementById('hs').value);
+        let hours = parseFloat(document.getElementById('playHours').value);
+
+        if (level > 99) triggerError('level', 'err-level', 'ඔයා ගරීනා එකෙද වැඩ? 🤨'); else clearError('err-level');
+        if (kd > 20) triggerError('kd', 'err-kd', 'KD එක 20ට වඩා තියෙන්න බෑ!'); else clearError('err-kd');
+        if (hs > 80) triggerError('hs', 'err-hs', 'ඔයා හැක්ද? 👽 (80ට වඩා බෑ)'); else clearError('err-hs');
+        if (hours > 16) triggerError('playHours', 'err-hours', 'ඔයාගෙ දවසකට පැය කීයක් තියෙද?'); else clearError('err-hours');
+    }
+
+    function checkTimeLimits() {
+        let y = parseInt(document.getElementById('playYears').value) || 0;
+        let m = parseInt(document.getElementById('playMonths').value) || 0;
+
+        clearError('err-years');
+        clearError('err-months');
+
+        if (y > 9) {
+            triggerError('playYears', 'err-years', 'ඔයා අනාගතෙන්ද ආවෙ? 🛸');
+        } else if (y === 9 && m > 0) {
+            triggerError('playMonths', 'err-months', 'ගේම් එක ඇවිත් අවුරුදු 9යි. ඊට වඩා දෙන්න බෑ!');
+        } else if (m >= 12) {
+            triggerError('playMonths', 'err-months', 'මාස 12 ක් කියන්නෙ අවුරුද්දක් මෝඩයො එහා පැත්තට දාන්න');
+        }
+    }
+
+    function validateProStats() {
+        let ign = document.getElementById('ign').value.trim();
+        if (ign.length <= 3) {
+            triggerError('ign', 'err-ign', 'නම අකුරු 3 කට වඩා තියෙන්න ඕනේ!');
+            return;
+        }
+
+        let level = parseFloat(document.getElementById('level').value);
+        let kd = parseFloat(document.getElementById('kd').value);
+        let hs = parseFloat(document.getElementById('hs').value);
+        let hours = parseFloat(document.getElementById('playHours').value);
+        let y = parseInt(document.getElementById('playYears').value) || 0;
+        let m = parseInt(document.getElementById('playMonths').value) || 0;
+
+        let hasError = false;
+
+        const inputs = ['ign', 'level', 'rank', 'kd', 'hs', 'playHours', 'gunType', 'playMode'];
+        for (let id of inputs) {
+            let el = document.getElementById(id);
+            if (!el.value || el.value.trim() === '' || (el.type === 'number' && isNaN(el.value))) {
+                el.classList.add("shake-animation");
+                setTimeout(() => el.classList.remove("shake-animation"), 400);
+                hasError = true;
+            }
+        }
+        if (y === 0 && m === 0) {
+            document.getElementById('playYears').classList.add("shake-animation");
+            setTimeout(() => document.getElementById('playYears').classList.remove("shake-animation"), 400);
+            hasError = true;
+        }
+
+        if (hasError) {
+            alert("කරුණාකර සියලු විස්තර නිවැරදිව පුරවන්න!");
+            return;
+        }
+
+        if (level > 99 || kd > 20 || hs > 80 || hours > 16 || y > 9 || (y === 9 && m > 0) || m >= 12) {
+            checkRealtimeLimits();
+            checkTimeLimits();
+            return;
+        }
+
+        if (level < 16) { alert("Level එක ගොඩක් අඩුයි!"); return; }
+        if (kd < 0.5) { alert("KD එක 0.50 ට වඩා අඩු වෙන්න බෑ!"); return; }
+        if (hs < 1) { alert("Headshot එක 1 ට වඩා අඩු වෙන්න බෑ!"); return; }
+
+        userData = {
+            ign: ign,
+            level: level, rank: document.getElementById('rank').value,
+            kd: kd, hs: hs, 
+            years: y, months: m, totalMonths: (y * 12) + m,
+            hours: hours,
+            gun: document.getElementById('gunType').value,
+            mode: document.getElementById('playMode').value
+        };
+
+        document.getElementById('mainForm').style.display = 'none';
+        document.getElementById('honorForm').style.display = 'block';
+    }
+
+    function startLoading(calcHonor) {
+        if (calcHonor) {
+            let q1 = document.getElementById('q1').value;
+            let q2 = document.getElementById('q2').value;
+            let q3 = document.getElementById('q3').value;
+            let q4 = document.getElementById('q4').value;
+            let q5 = document.getElementById('q5').value;
+            let q6 = document.getElementById('q6').value;
+            let q7 = document.getElementById('q7').value;
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7) {
+                alert("කරුණාකර Honor ප්‍රශ්න සියල්ලටම පිළිතුරු දෙන්න (නැත්නම් Skip කරන්න)."); return;
+            }
+
+            if(q1 === 'give') honorScore += 15; else if(q1 === 'ignore') honorScore += 5;
+            if(q2 === 'no') honorScore += 10;
+            if(q3 === 'no') honorScore += 15;
+            if(q4 === 'accept') honorScore += 10;
+            if(q5 === 'kick') honorScore += 20;
+            if(q6 === 'correct') honorScore += 15;
+            if(q7 === 'correct') honorScore += 15;
+
+            // Multiply Honor Score by 1.10
+            honorScore = Math.floor(honorScore * 1.10);
+            if(honorScore > 100) honorScore = 100;
+        } else {
+            honorScore = "N/A";
+        }
+
+        document.getElementById('honorForm').style.display = 'none';
+        document.getElementById('loadingScreen').style.display = 'block';
+
+        let texts = [
+            "ඔබේ දත්ත විශ්ලේෂණය කරමින්...",
+            "සැකසුම් තහවුරු කරමින්...",
+            "අවසන් ලකුණු සකස් කරමින්..."
+        ];
+        
+        let idx = 0;
+        let intv = setInterval(() => {
+            document.getElementById('loadMain').innerText = texts[idx];
+            idx++;
+            if(idx >= texts.length) {
+                clearInterval(intv);
+                setTimeout(showResult, 800);
+            }
+        }, 1200);
+    }
+
+    function showResult() {
+        document.getElementById('loadingScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'block';
+
+        // 1.00 Multiplier Calculation (Base 100)
+        proPoints.level = 0; proPoints.rank = 0; proPoints.kd = 0; proPoints.hs = 0;
+
+        if(userData.level >= 75) proPoints.level = 25; else if(userData.level >= 50) proPoints.level = 15; else proPoints.level = 5;
+        if(userData.rank === 'Heroic' || userData.rank === 'Master' || userData.rank === 'Grandmaster') proPoints.rank = 25; else proPoints.rank = 10;
+        if(userData.kd >= 3.0) proPoints.kd = 25; else if(userData.kd >= 1.5) proPoints.kd = 15; else proPoints.kd = 5;
+        if(userData.hs >= 40) proPoints.hs = 25; else if(userData.hs >= 20) proPoints.hs = 15; else proPoints.hs = 5;
+
+        let finalPro = proPoints.level + proPoints.rank + proPoints.kd + proPoints.hs; // Max 100%
+
+        document.getElementById('resProScore').innerText = finalPro + "%";
+        document.getElementById('resHonorScore').innerText = honorScore === "N/A" ? "SKIPPED" : honorScore + "%";
+
+        // Pro Score Breakdown Chart Generation
+        let chartHTML = `
+        <div class="breakdown-chart">
+            <div class="breakdown-title">📊 PRO SCORE හැදුන විදිහ</div>
+            <div class="b-row"><span>⭐ Level (${userData.level}) මට්ටම</span> <span>➔</span> <span class="b-val">+${proPoints.level}</span></div>
+            <div class="b-row"><span>🏆 Rank (${userData.rank}) අගය</span> <span>➔</span> <span class="b-val">+${proPoints.rank}</span></div>
+            <div class="b-row"><span>💀 K/D (${userData.kd}) අගය</span> <span>➔</span> <span class="b-val">+${proPoints.kd}</span></div>
+            <div class="b-row"><span>🎯 Headshot (${userData.hs}%) අගය</span> <span>➔</span> <span class="b-val">+${proPoints.hs}</span></div>
+            <div class="b-total"><span>🔥 මුළු ලකුණු එකතුව</span> <span>➔</span> <span>${finalPro}%</span></div>
+        </div>`;
+        document.getElementById('breakdownChartContainer').innerHTML = chartHTML;
+
+        // DYNAMIC AI REVIEW LOGIC
+        let html = `<div class="analysis-text">හලෝ <strong>${userData.ign}</strong>, JESSE GAMING AI එකෙන් ඔයාගේ Stats බැලුවා. මෙන්න ඔයාගේ Review එක:</div>`;
+        
+        let timeStr = `${userData.years > 0 ? userData.years + ' අවුරුදු ' : ''}${userData.months > 0 ? userData.months + ' මාස' : ''}`;
+        
+        html += `<div class="analysis-text"><strong>🎯 Level & Time:</strong> ඔයා ගේම් එක ${timeStr}ක් ප්ලේ කරලා තියෙනවනේ. ඔයා ඉන්නවා කිව්වේ Level ${userData.level} නෙ. මන් ඔයාට රහසක් කියන්නද ඉක්මනින් ලෙවල් වැඩි කරගන්න, ස්ටෝර් එකට ගිහින් EXP 50% card එකක් exchange කරලා ගන්න. ඒකෙන් ඔයාගෙ ලෙවල් එක ඉක්මනින් වැඩි කරගන්න පුළුවන්.</div>`;
+
+        if(userData.kd >= 2.0 && userData.hs >= 40) {
+            html += `<div class="analysis-text"><strong>💀 K/D & Aim:</strong> ${userData.kd} ක KD එකකුත්, ${userData.hs}% ක Headshot Rate එකකුත් තියෙන ඔයාගේ අතේ පට්ට Aim එකක් තියෙනවා. සුපිරියට Drag වදිනවා.</div>`;
+        } else if(userData.kd < 1.5 && userData.hs < 20) {
+            html += `<div class="analysis-text"><strong>💀 K/D & Aim:</strong> KD එක ${userData.kd} යි, Headshot Rate එක ${userData.hs}% යි කියන්නේ ඔයාගේ Aim එක ගොඩක් දුර්වලයි. පපුවටමයි වදින්නෙ නේද? Drag එක තව ගොඩක් පුරුදු වෙන්න.</div>`;
+        } else if(userData.kd >= 2.0 && userData.hs < 20) {
+            html += `<div class="analysis-text"><strong>💀 K/D & Aim:</strong> KD එක (${userData.kd}) හොඳට තිබ්බට Headshot Rate එක (${userData.hs}%) මදි. ඔයා ගොඩක් Body shot ගහලයි Kill ගන්නේ නේද?</div>`;
+        } else if(userData.kd < 1.5 && userData.hs >= 40) {
+            html += `<div class="analysis-text"><strong>💀 K/D & Aim:</strong> Headshot (${userData.hs}%) හොඳට වැදුනත්, KD එක (${userData.kd}) අඩු නිසා ඔයා ඉක්මනට මැරෙනවා වගේ. Cover එකේ ඉඳන් ගහන්න පුරුදු වෙන්න.</div>`;
+        } else {
+            html += `<div class="analysis-text"><strong>💀 K/D & Aim:</strong> ${userData.kd} ක KD එකකුත්, ${userData.hs}% ක Headshot Rate එකකුත් එක්ක ඔයා සාමාන්‍ය හොඳ මට්ටමක ප්ලේ කරනවා.</div>`;
+        }
+        
+        let gunDrawbackList = "";
+        if(userData.gun === "Shotgun") {
+            gunDrawbackList = "<ul><li>Reload speed නෑ</li><li>Rate of fire නෑ</li><li>Armor penetration නෑ</li><li>Movement speed නෑ</li><li>Accuracy නෑ</li><li>මැගසින් එක මදි</li></ul>";
+        } else if(userData.gun === "SMG") {
+            gunDrawbackList = "<ul><li>Rate of fire මදි</li><li>Movement speed මදි</li><li>Armor penetration නෑ</li><li>Magazine මදි</li><li>Accuracy මදි</li><li>Range එක මදි</li></ul>";
+        } else if(userData.gun === "Rifle" || userData.gun === "Marksman") {
+            gunDrawbackList = "<ul><li>Damage මදි</li><li>Range මදි</li><li>Fire rate මදි</li><li>Accuracy මදි</li><li>Armor penetration මදි</li></ul>";
+        } else if(userData.gun === "Sniper") {
+            gunDrawbackList = "<ul><li>Reload speed නෑ</li><li>Range මදි</li><li>Fire rate මදි</li><li>Accuracy මදි</li></ul>";
+        }
+
+        html += `<div class="analysis-text"><strong>🎮 Play Style:</strong> ඔයා <strong>${userData.gun}</strong> පාවිච්චි කරගෙන <strong>${userData.mode}</strong> විදිහට ගහන එක ඔයාගේ Squad එකට ලොකු වාසියක්.<br><br>හැබැයි ඔය gun වර්ගයේ පොඩි අවුල් වගයක් තියෙනවා. ඒ තමයි:${gunDrawbackList}හැබැයි ඒවට gun skin නැතුව ඒ power එක free ගන්න විදිහ ගැන වීඩියෝ එකක් දැම්මා. මේ තියෙන්නේ ඒ වීඩියෝ එකේ ලින්ක් එක:<br>🔗 <a href="https://youtu.be/N6wzcs0hhVM" target="_blank" class="video-link">https://youtu.be/N6wzcs0hhVM</a></div>`;
+
+        document.getElementById('reviewContent').innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
